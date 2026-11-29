@@ -41,20 +41,22 @@ ol li:before{content:counter(item) '. ';counter-increment:item;color:#4ecca3;fon
 .step{display:flex;align-items:flex-start;gap:12px;background:rgba(255,255,255,.1);padding:10px 15px;border-radius:10px;backdrop-filter:blur(5px)}
 .step-num{background:#4ecca3;color:#0f2027;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0;font-size:1rem}
 .step p{margin:0;font-size:1rem}
-.sim-container{display:flex;gap:30px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:1100px}
-.sim-box{background:rgba(255,255,255,.1);padding:20px;border-radius:18px;max-width:450px;text-align:left;backdrop-filter:blur(10px)}
-.sim-box label{display:block;margin:8px 0 4px;font-size:.95rem;color:#a8dadc}
-.sim-box select,.sim-box input{width:100%;padding:9px;border-radius:8px;border:2px solid #4ecca3;background:#1a1a2e;color:#fff;font-size:.95rem}
-.sim-btn{width:100%;padding:12px;background:#4ecca3;color:#0f2027;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:12px;font-size:1rem}
-#simResult{margin-top:12px;padding:12px;background:rgba(78,204,163,.25);border-radius:10px;display:none;font-size:1rem;line-height:1.5}
-.qr-box{background:#fff;padding:18px;border-radius:15px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.3)}
-.qr-box img{display:block;margin:0 auto 8px}
-.qr-box p{color:#0f2027;font-weight:bold;margin:0;font-size:.95rem}
 .screenshot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:900px}
 .screenshot{background:rgba(255,255,255,.1);padding:12px;border-radius:12px;text-align:left;font-size:.9rem;backdrop-filter:blur(5px)}
 .screenshot h4{color:#4ecca3;margin-bottom:6px;font-size:1rem}
 .screenshot .prompt{background:rgba(0,0,0,.4);padding:8px;border-radius:8px;font-family:monospace;font-size:.85rem;color:#a8dadc;margin-top:6px;max-height:110px;overflow:auto}
-@media(max-width:768px){h1{font-size:2rem}h2{font-size:1.6rem}p{font-size:1rem}li{font-size:.95rem}.slide{padding:15px}.sim-container{flex-direction:column;gap:18px}.screenshot-grid{grid-template-columns:1fr}.card p{font-size:.85rem}}
+
+/* === СИМУЛЯТОР — УМЕНЬШЕННЫЙ === */
+.sim-wrapper{display:flex;gap:25px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:800px;transform:scale(0.85);transform-origin:center center}
+.sim-box{background:rgba(255,255,255,.1);padding:15px 20px;border-radius:15px;width:320px;text-align:left;backdrop-filter:blur(10px)}
+.sim-box label{display:block;margin:5px 0 3px;font-size:.85rem;color:#a8dadc}
+.sim-box select,.sim-box input{width:100%;padding:7px 10px;border-radius:7px;border:2px solid #4ecca3;background:#1a1a2e;color:#fff;font-size:.9rem;height:34px}
+.sim-btn{width:100%;padding:9px;background:#4ecca3;color:#0f2027;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:10px;font-size:.95rem}
+#simResult{margin-top:10px;padding:10px;background:rgba(78,204,163,.25);border-radius:8px;display:none;font-size:.95rem;line-height:1.4}
+.qr-box{background:#fff;padding:15px;border-radius:12px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.3);width:200px}
+.qr-box img{display:block;margin:0 auto 6px;width:140px;height:140px}
+.qr-box p{color:#0f2027;font-weight:bold;margin:0;font-size:.85rem}
+@media(max-width:768px){h1{font-size:2rem}h2{font-size:1.6rem}p{font-size:1rem}li{font-size:.95rem}.slide{padding:15px}.screenshot-grid{grid-template-columns:1fr}.card p{font-size:.85rem}}
 </style>
 </head>
 <body>
@@ -175,11 +177,11 @@ ol li:before{content:counter(item) '. ';counter-increment:item;color:#4ecca3;fon
 
 </div>
 
-<!-- ВКЛАДКА 2: СИМУЛЯТОР -->
+<!-- ВКЛАДКА 2: СИМУЛЯТОР (УМЕНЬШЕННЫЙ) -->
 <div class="tab-content" id="simulator">
 <div class="slide active" style="position:relative;top:0;bottom:0;background-image:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1920')">
-<h2>🎮 Симулятор калькулятора экоследа</h2>
-<div class="sim-container">
+<h2 style="font-size:1.8rem;margin-bottom:12px">🎮 Симулятор калькулятора экоследа</h2>
+<div class="sim-wrapper">
 <div class="sim-box">
 <label>Транспорт:</label>
 <select id="sCar"><option value="0">Пешком / велосипед</option><option value="10">Общественный транспорт</option><option value="30">Личный автомобиль</option></select>
@@ -195,9 +197,9 @@ ol li:before{content:counter(item) '. ';counter-increment:item;color:#4ecca3;fon
 <div id="simResult"></div>
 </div>
 <div class="qr-box">
-<p style="margin-bottom:8px">Сканируй — откроется<br>полный сайт</p>
-<img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://dimazal.github.io/Ecomap2/" alt="QR-код на сайт">
-<p style="font-size:.85rem;margin-top:8px">dimazal.github.io/Ecomap2</p>
+<p style="margin-bottom:6px">Сканируй — откроется<br>полный сайт</p>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=https://dimazal.github.io/Ecomap2/" alt="QR-код на сайт">
+<p style="font-size:.75rem;margin-top:6px">dimazal.github.io/Ecomap2</p>
 </div>
 </div>
 </div>
