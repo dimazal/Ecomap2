@@ -7,53 +7,55 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Segoe UI',Arial,sans-serif;background:#0f2027;color:#fff;overflow:hidden;height:100vh}
-.tabs{position:fixed;top:0;left:0;right:0;display:flex;background:rgba(0,0,0,.5);z-index:100;padding:10px 20px;gap:10px;backdrop-filter:blur(10px)}
-.tab-btn{background:transparent;color:#a8dadc;border:2px solid #4ecca3;padding:10px 25px;border-radius:25px;cursor:pointer;font-size:1rem;font-weight:bold;transition:.3s}
+.tabs{position:fixed;top:0;left:0;right:0;display:flex;background:rgba(0,0,0,.7);z-index:100;padding:12px 20px;gap:10px;backdrop-filter:blur(10px)}
+.tab-btn{background:transparent;color:#a8dadc;border:2px solid #4ecca3;padding:12px 28px;border-radius:25px;cursor:pointer;font-size:1.1rem;font-weight:bold;transition:.3s}
 .tab-btn.active{background:#4ecca3;color:#0f2027}
 .tab-btn:hover{transform:translateY(-2px)}
-.fullscreen-btn{margin-left:auto;background:#4ecca3;color:#0f2027;border:none;padding:10px 20px;border-radius:25px;cursor:pointer;font-weight:bold}
-.tab-content{display:none;padding-top:70px;height:100vh}
+.fullscreen-btn{margin-left:auto;background:#4ecca3;color:#0f2027;border:none;padding:12px 22px;border-radius:25px;cursor:pointer;font-weight:bold;font-size:1rem}
+.tab-content{display:none;padding-top:75px;height:100vh}
 .tab-content.active{display:block}
-.slide{position:absolute;top:70px;left:0;right:0;bottom:70px;display:none;flex-direction:column;justify-content:center;align-items:center;padding:20px 40px;text-align:center;animation:fadeIn .5s}
+.slide{position:absolute;top:75px;left:0;right:0;bottom:70px;display:none;flex-direction:column;justify-content:center;align-items:center;padding:30px 50px;text-align:center;animation:fadeIn .5s;background-size:cover;background-position:center}
 .slide.active{display:flex}
+.slide::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(15,32,39,.85);z-index:-1}
 @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-h1{font-size:2.5rem;color:#4ecca3;margin-bottom:15px}
-h2{font-size:2rem;color:#4ecca3;margin-bottom:20px}
-h3{font-size:1.3rem;color:#a8dadc;margin-bottom:10px}
-p{font-size:1.15rem;line-height:1.5;max-width:1000px;margin-bottom:10px}
-ul,ol{list-style:none;text-align:left;max-width:900px;margin:10px 0}
-li{font-size:1.1rem;padding:8px 0;line-height:1.4}
-ul li:before{content:'✓ ';color:#4ecca3;font-weight:bold}
+h1{font-size:3.2rem;color:#4ecca3;margin-bottom:20px;text-shadow:2px 2px 8px rgba(0,0,0,.5)}
+h2{font-size:2.5rem;color:#4ecca3;margin-bottom:25px;text-shadow:2px 2px 6px rgba(0,0,0,.5)}
+h3{font-size:1.5rem;color:#a8dadc;margin-bottom:12px}
+p{font-size:1.4rem;line-height:1.6;max-width:1100px;margin-bottom:12px;text-shadow:1px 1px 3px rgba(0,0,0,.3)}
+ul,ol{list-style:none;text-align:left;max-width:1000px;margin:15px 0}
+li{font-size:1.3rem;padding:10px 0;line-height:1.5}
+ul li:before{content:'✓ ';color:#4ecca3;font-weight:bold;font-size:1.4rem}
 ol{counter-reset:item}
-ol li:before{content:counter(item) '. ';counter-increment:item;color:#4ecca3;font-weight:bold}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;max-width:900px;margin:15px 0}
-.card{background:rgba(78,204,163,.15);padding:15px;border-radius:12px;border-left:3px solid #4ecca3;text-align:left}
-.card h3{margin-bottom:8px;font-size:1.1rem}
-.card p{font-size:.95rem;margin:0}
-.highlight{background:rgba(78,204,163,.2);padding:15px 25px;border-radius:15px;margin:15px 0;border-left:5px solid #4ecca3;max-width:1000px}
-.controls{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);display:flex;gap:15px;align-items:center;z-index:100}
-.btn{background:#4ecca3;color:#0f2027;border:none;padding:10px 25px;border-radius:25px;cursor:pointer;font-weight:bold;font-size:.95rem}
+ol li:before{content:counter(item) '. ';counter-increment:item;color:#4ecca3;font-weight:bold;font-size:1.4rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;max-width:1000px;margin:20px 0}
+.card{background:rgba(78,204,163,.2);padding:20px;border-radius:15px;border-left:4px solid #4ecca3;text-align:left;backdrop-filter:blur(5px)}
+.card h3{margin-bottom:10px;font-size:1.3rem}
+.card p{font-size:1.1rem;margin:0}
+.highlight{background:rgba(78,204,163,.25);padding:20px 30px;border-radius:18px;margin:18px 0;border-left:6px solid #4ecca3;max-width:1100px;backdrop-filter:blur(5px)}
+.controls{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:18px;align-items:center;z-index:100}
+.btn{background:#4ecca3;color:#0f2027;border:none;padding:12px 28px;border-radius:25px;cursor:pointer;font-weight:bold;font-size:1.05rem}
 .btn:disabled{opacity:.3;cursor:not-allowed}
-.slide-num{position:fixed;bottom:20px;right:25px;color:#a8dadc;font-size:.95rem}
-.progress{position:fixed;top:55px;left:0;height:3px;background:#4ecca3;transition:width .3s;z-index:99}
-.steps{display:flex;flex-direction:column;gap:10px;max-width:900px;text-align:left}
-.step{display:flex;align-items:flex-start;gap:15px;background:rgba(255,255,255,.05);padding:12px 18px;border-radius:10px}
-.step-num{background:#4ecca3;color:#0f2027;width:35px;height:35px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0}
-.step p{margin:0;font-size:1rem}
-.sim-container{display:flex;gap:40px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:1100px}
-.sim-box{background:rgba(255,255,255,.05);padding:25px;border-radius:20px;max-width:500px;text-align:left}
-.sim-box label{display:block;margin:10px 0 5px;font-size:.95rem;color:#a8dadc}
-.sim-box select,.sim-box input{width:100%;padding:10px;border-radius:8px;border:1px solid #4ecca3;background:#1a1a2e;color:#fff;font-size:.95rem}
-.sim-btn{width:100%;padding:12px;background:#4ecca3;color:#0f2027;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:15px;font-size:1rem}
-#simResult{margin-top:15px;padding:15px;background:rgba(78,204,163,.2);border-radius:10px;display:none;font-size:1rem;line-height:1.5}
-.qr-box{background:#fff;padding:20px;border-radius:15px;text-align:center}
-.qr-box img{display:block;margin:0 auto 10px}
-.qr-box p{color:#0f2027;font-weight:bold;margin:0;font-size:.95rem}
-.screenshot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;max-width:900px}
-.screenshot{background:rgba(255,255,255,.08);padding:15px;border-radius:12px;text-align:left;font-size:.9rem}
-.screenshot h4{color:#4ecca3;margin-bottom:8px;font-size:1rem}
-.screenshot .prompt{background:rgba(0,0,0,.3);padding:10px;border-radius:8px;font-family:monospace;font-size:.85rem;color:#a8dadc;margin-top:8px;max-height:120px;overflow:auto}
-@media(max-width:768px){h1{font-size:1.8rem}h2{font-size:1.5rem}p{font-size:1rem}li{font-size:.95rem}.slide{padding:15px}.sim-container{flex-direction:column;gap:20px}.screenshot-grid{grid-template-columns:1fr}.card p{font-size:.85rem}}
+.slide-num{position:fixed;bottom:22px;right:28px;color:#a8dadc;font-size:1.05rem}
+.progress{position:fixed;top:60px;left:0;height:4px;background:#4ecca3;transition:width .3s;z-index:99}
+.steps{display:flex;flex-direction:column;gap:12px;max-width:1000px;text-align:left}
+.step{display:flex;align-items:flex-start;gap:18px;background:rgba(255,255,255,.1);padding:15px 22px;border-radius:12px;backdrop-filter:blur(5px)}
+.step-num{background:#4ecca3;color:#0f2027;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0;font-size:1.2rem}
+.step p{margin:0;font-size:1.15rem}
+.sim-container{display:flex;gap:50px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:1200px}
+.sim-box{background:rgba(255,255,255,.1);padding:30px;border-radius:25px;max-width:550px;text-align:left;backdrop-filter:blur(10px)}
+.sim-box label{display:block;margin:12px 0 6px;font-size:1.1rem;color:#a8dadc}
+.sim-box select,.sim-box input{width:100%;padding:12px;border-radius:10px;border:2px solid #4ecca3;background:#1a1a2e;color:#fff;font-size:1.05rem}
+.sim-btn{width:100%;padding:15px;background:#4ecca3;color:#0f2027;border:none;border-radius:12px;font-weight:bold;cursor:pointer;margin-top:18px;font-size:1.15rem}
+#simResult{margin-top:18px;padding:18px;background:rgba(78,204,163,.25);border-radius:12px;display:none;font-size:1.15rem;line-height:1.6}
+.qr-box{background:#fff;padding:25px;border-radius:20px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.qr-box img{display:block;margin:0 auto 12px}
+.qr-box p{color:#0f2027;font-weight:bold;margin:0;font-size:1.05rem}
+.screenshot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:1000px}
+.screenshot{background:rgba(255,255,255,.1);padding:18px;border-radius:15px;text-align:left;font-size:1rem;backdrop-filter:blur(5px)}
+.screenshot h4{color:#4ecca3;margin-bottom:10px;font-size:1.15rem}
+.screenshot .prompt{background:rgba(0,0,0,.4);padding:12px;border-radius:10px;font-family:monospace;font-size:.95rem;color:#a8dadc;margin-top:10px;max-height:140px;overflow:auto}
+.animal-img{width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:10px}
+@media(max-width:768px){h1{font-size:2.2rem}h2{font-size:1.8rem}p{font-size:1.1rem}li{font-size:1rem}.slide{padding:20px}.sim-container{flex-direction:column;gap:25px}.screenshot-grid{grid-template-columns:1fr}.card p{font-size:.95rem}}
 </style>
 </head>
 <body>
@@ -69,14 +71,14 @@ ol li:before{content:counter(item) '. ';counter-increment:item;color:#4ecca3;fon
 <!-- ВКЛАДКА 1: ПРЕЗЕНТАЦИЯ -->
 <div class="tab-content active" id="presentation">
 
-<div class="slide active">
+<div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1551524559-8af4e6624178?w=1920')">
 <h1>🌲 Эко-трекинг:<br>Иркутская область</h1>
-<p style="font-size:1.3rem;color:#a8dadc">Интерактивный веб-сайт для экологического просвещения</p>
-<p style="font-size:1rem;color:#a8dadc;margin-bottom:20px">МКОУ «Мамонская средняя общеобразовательная школа»<br>Иркутского муниципального округа</p>
-<p style="margin-top:10px;font-size:1rem;color:#a8dadc">Выполнил: Залуцкий Дмитрий Андреевич, 9Б класс<br>Руководитель: Анисимова София Олеговна</p>
+<p style="font-size:1.5rem;color:#a8dadc">Интерактивный веб-сайт для экологического просвещения</p>
+<p style="font-size:1.15rem;color:#a8dadc;margin-bottom:25px">МКОУ «Мамонская средняя общеобразовательная школа»<br>Иркутского муниципального округа</p>
+<p style="margin-top:15px;font-size:1.15rem;color:#a8dadc">Выполнил: Залуцкий Дмитрий Андреевич, 9Б класс<br>Руководитель: Анисимова София Олеговна</p>
 </div>
 
-<div class="slide">
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920')">
 <h2>Актуальность проекта</h2>
 <div class="highlight">
 <p>В современном мире при обилии информации большинство людей по-прежнему плохо представляют экологическую обстановку в своём родном крае. Особенно остро это проявляется в Иркутской области — регионе контрастов, где уникальное озеро Байкал соседствует с промышленными городами, входящими в перечень самых загрязнённых в России.</p>
@@ -86,14 +88,14 @@ ol li:before{content:counter(item) '. ';counter-increment:item;color:#4ecca3;fon
 </div>
 </div>
 
-<div class="slide">
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1920')">
 <h2>Цель проекта</h2>
-<div class="highlight" style="font-size:1.2rem">
+<div class="highlight" style="font-size:1.35rem">
 <p>Создать интерактивный веб-сайт «Эко-трекинг», который позволит жителям Иркутской области наглядно ознакомиться с состоянием окружающей среды региона, узнать об особо охраняемых природных территориях и Красной книге, а также оценить влияние собственных повседневных привычек на природу.</p>
 </div>
 </div>
 
-<div class="slide">
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?w=1920')">
 <h2>Задачи проекта</h2>
 <ol>
 <li><strong>Изучить экологическую ситуацию в Иркутской области</strong> — собрать и проанализировать информацию о состоянии окружающей среды региона, основных источниках загрязнения, проблемах лесного хозяйства и охраны редких видов.</li>
@@ -102,7 +104,7 @@ ol li:before{content:counter(item) '. ';counter-increment:item;color:#4ecca3;fon
 </ol>
 </div>
 
-<div class="slide">
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1511497584788-876760111969?w=1920')">
 <h2>Теоретическая часть</h2>
 <div class="grid">
 <div class="card"><h3>🌿 ООПТ</h3><p>Особо охраняемые природные территории: заповедники, нацпарки, заказники. Регулируются ФЗ №33 от 1995 г.</p></div>
@@ -112,7 +114,7 @@ ol li:before{content:counter(item) '. ';counter-increment:item;color:#4ecca3;fon
 </div>
 </div>
 
-<div class="slide">
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=1920')">
 <h2>Практическая часть:<br>Этапы работы</h2>
 <div class="steps">
 <div class="step"><div class="step-num">1</div><p><strong>Сбор данных</strong> — изучил сайты ФГБУ «Заповедное Прибайкалье», Красную книгу, Росприроднадзор</p></div>
@@ -123,7 +125,7 @@ ol li:before{content:counter(item) '. ';counter-increment:item;color:#4ecca3;fon
 </div>
 </div>
 
-<div class="slide">
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1920')">
 <h2>Проектный продукт</h2>
 <div class="grid">
 <div class="card"><h3>🗺️ Интерактивная карта</h3><p>4 слоя: ООПТ, Загрязнение, Вырубка, Маршруты. Popup-окна с данными.</p></div>
@@ -131,10 +133,10 @@ ol li:before{content:counter(item) '. ';counter-increment:item;color:#4ecca3;fon
 <div class="card"><h3>🥾 5 маршрутов</h3><p>ББТ, мыс Хобой, Тункинская долина, Падинский заказник, Ушканьи острова.</p></div>
 <div class="card"><h3>👣 Калькулятор</h3><p>5 параметров → результат в «планетах» и тоннах CO₂.</p></div>
 </div>
-<div class="highlight" style="margin-top:15px"><p><strong>Ссылка на сайт:</strong> <span style="color:#4ecca3;font-weight:bold">dimazal.github.io/Ecomap2</span></p></div>
+<div class="highlight" style="margin-top:18px"><p><strong>Ссылка на сайт:</strong> <span style="color:#4ecca3;font-weight:bold">dimazal.github.io/Ecomap2</span></p></div>
 </div>
 
-<div class="slide">
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1920')">
 <h2>Заключение</h2>
 <ul>
 <li>Цель достигнута — сайт создан и работает по ссылке</li>
@@ -145,9 +147,9 @@ ol li:before{content:counter(item) '. ';counter-increment:item;color:#4ecca3;fon
 </ul>
 </div>
 
-<div class="slide">
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1920')">
 <h2>Список литературы</h2>
-<ol style="font-size:1rem">
+<ol style="font-size:1.1rem">
 <li>Федеральный закон от 14.03.1995 № 33-ФЗ «Об особо охраняемых природных территориях».</li>
 <li>Красная книга Иркутской области: Редкие и находящиеся под угрозой исчезновения виды животных и растений / М-во природных ресурсов и экологии Иркут. обл. — Иркутск: Издательство «Оттиск», 2010. — 480 с.</li>
 <li>Официальный сайт ФГБУ «Заповедное Прибайкалье» — zapovednoe-pribaikalye.ru</li>
@@ -158,7 +160,7 @@ ol li:before{content:counter(item) '. ';counter-increment:item;color:#4ecca3;fon
 </ol>
 </div>
 
-<div class="slide">
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1551009175-8a68da93d5f9?w=1920')">
 <h2>Приложения:<br>Работа с нейросетью</h2>
 <div class="screenshot-grid">
 <div class="screenshot"><h4>Промт 1 — создание сайта</h4><div class="prompt">«Создай интерактивный веб-сайт об экологии Иркутской области с картой Leaflet, слоями ООПТ, загрязнения, вырубки и маршрутов»</div></div>
@@ -168,16 +170,16 @@ ol li:before{content:counter(item) '. ';counter-increment:item;color:#4ecca3;fon
 </div>
 </div>
 
-<div class="slide">
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920')">
 <h1>Спасибо за внимание!</h1>
-<p style="font-size:1.3rem;color:#a8dadc;margin-top:20px">Оцените работу сайта прямо сейчас —<br>перейдите на вкладку «Симулятор»</p>
+<p style="font-size:1.5rem;color:#a8dadc;margin-top:25px">Оцените работу сайта прямо сейчас —<br>перейдите на вкладку «Симулятор»</p>
 </div>
 
 </div>
 
 <!-- ВКЛАДКА 2: СИМУЛЯТОР -->
 <div class="tab-content" id="simulator">
-<div class="slide active" style="position:relative;top:0;bottom:0">
+<div class="slide active" style="position:relative;top:0;bottom:0;background-image:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1920')">
 <h2>🎮 Симулятор калькулятора экоследа</h2>
 <div class="sim-container">
 <div class="sim-box">
@@ -195,9 +197,9 @@ ol li:before{content:counter(item) '. ';counter-increment:item;color:#4ecca3;fon
 <div id="simResult"></div>
 </div>
 <div class="qr-box">
-<p style="margin-bottom:10px">Сканируй — откроется<br>полный сайт</p>
-<img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://dimazal.github.io/Ecomap2/" alt="QR-код на сайт">
-<p style="font-size:.8rem;margin-top:10px">dimazal.github.io/Ecomap2</p>
+<p style="margin-bottom:12px">Сканируй — откроется<br>полный сайт</p>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://dimazal.github.io/Ecomap2/" alt="QR-код на сайт">
+<p style="font-size:.95rem;margin-top:12px">dimazal.github.io/Ecomap2</p>
 </div>
 </div>
 </div>
