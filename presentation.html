@@ -6,8 +6,8 @@
 <title>Презентация: Эко-трекинг</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Segoe UI',Arial,sans-serif;background:#0f2027;color:#fff;overflow:hidden;height:100vh}
-.tabs{position:fixed;top:0;left:0;right:0;display:flex;background:rgba(0,0,0,.7);z-index:100;padding:10px 20px;gap:10px;backdrop-filter:blur(10px)}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0a1520;color:#e8e8e8;overflow:hidden;height:100vh}
+.tabs{position:fixed;top:0;left:0;right:0;display:flex;background:rgba(0,0,0,.85);z-index:100;padding:10px 20px;gap:10px;backdrop-filter:blur(10px)}
 .tab-btn{background:transparent;color:#a8dadc;border:2px solid #4ecca3;padding:10px 22px;border-radius:25px;cursor:pointer;font-size:1rem;font-weight:bold;transition:.3s}
 .tab-btn.active{background:#4ecca3;color:#0f2027}
 .tab-btn:hover{transform:translateY(-2px)}
@@ -16,35 +16,35 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#0f2027;color:#fff;overf
 .tab-content.active{display:block}
 .slide{position:absolute;top:65px;left:0;right:0;bottom:60px;display:none;flex-direction:column;justify-content:center;align-items:center;padding:15px 30px;text-align:center;animation:fadeIn .5s;background-size:cover;background-position:center}
 .slide.active{display:flex}
-.slide::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(15,32,39,.85);z-index:-1}
+.slide::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(5,12,20,.93);z-index:-1}
 @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-h1{font-size:4.2rem;color:#4ecca3;margin-bottom:12px;text-shadow:2px 2px 8px rgba(0,0,0,.5);line-height:1.1}
-h2{font-size:3.3rem;color:#4ecca3;margin-bottom:14px;text-shadow:2px 2px 6px rgba(0,0,0,.5);line-height:1.15}
-h3{font-size:1.95rem;color:#a8dadc;margin-bottom:8px}
-p{font-size:1.8rem;line-height:1.4;max-width:1100px;margin-bottom:8px;text-shadow:1px 1px 3px rgba(0,0,0,.3)}
+h1{font-size:4.2rem;color:#4ecca3;margin-bottom:12px;text-shadow:3px 3px 10px rgba(0,0,0,.9);line-height:1.1}
+h2{font-size:3.3rem;color:#4ecca3;margin-bottom:14px;text-shadow:3px 3px 10px rgba(0,0,0,.9);line-height:1.15}
+h3{font-size:1.95rem;color:#c0e8d8;margin-bottom:8px;text-shadow:2px 2px 6px rgba(0,0,0,.8)}
+p{font-size:1.8rem;line-height:1.4;max-width:1100px;margin-bottom:8px;color:#f0f0f0;text-shadow:2px 2px 6px rgba(0,0,0,.9)}
 ul,ol{list-style:none;text-align:left;max-width:1100px;margin:8px 0}
-li{font-size:1.65rem;padding:5px 0;line-height:1.35}
+li{font-size:1.65rem;padding:5px 0;line-height:1.35;color:#f0f0f0;text-shadow:2px 2px 5px rgba(0,0,0,.8)}
 ul li:before{content:'✓ ';color:#4ecca3;font-weight:bold;font-size:1.8rem}
 ol{counter-reset:item}
 ol li:before{content:counter(item) '. ';counter-increment:item;color:#4ecca3;font-weight:bold;font-size:1.8rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;max-width:1100px;margin:10px 0}
-.card{background:rgba(78,204,163,.2);padding:12px;border-radius:12px;border-left:4px solid #4ecca3;text-align:left;backdrop-filter:blur(5px)}
+.card{background:rgba(5,15,25,.75);padding:12px;border-radius:12px;border-left:4px solid #4ecca3;text-align:left;backdrop-filter:blur(5px);box-shadow:0 2px 8px rgba(0,0,0,.5)}
 .card h3{margin-bottom:6px;font-size:1.725rem}
-.card p{font-size:1.5rem;margin:0;line-height:1.3}
-.highlight{background:rgba(78,204,163,.25);padding:12px 22px;border-radius:15px;margin:10px 0;border-left:5px solid #4ecca3;max-width:1100px;backdrop-filter:blur(5px)}
+.card p{font-size:1.5rem;margin:0;line-height:1.3;color:#e8e8e8}
+.highlight{background:rgba(5,15,25,.8);padding:12px 22px;border-radius:15px;margin:10px 0;border-left:5px solid #4ecca3;max-width:1100px;backdrop-filter:blur(5px);box-shadow:0 2px 8px rgba(0,0,0,.5)}
 .controls{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:15px;align-items:center;z-index:100}
 .btn{background:#4ecca3;color:#0f2027;border:none;padding:10px 22px;border-radius:25px;cursor:pointer;font-weight:bold;font-size:.95rem}
 .btn:disabled{opacity:.3;cursor:not-allowed}
 .slide-num{position:fixed;bottom:15px;right:20px;color:#a8dadc;font-size:.95rem}
 .progress{position:fixed;top:55px;left:0;height:3px;background:#4ecca3;transition:width .3s;z-index:99}
 .steps{display:flex;flex-direction:column;gap:6px;max-width:1100px;text-align:left}
-.step{display:flex;align-items:flex-start;gap:12px;background:rgba(255,255,255,.1);padding:8px 14px;border-radius:10px;backdrop-filter:blur(5px)}
+.step{display:flex;align-items:flex-start;gap:12px;background:rgba(5,15,25,.75);padding:8px 14px;border-radius:10px;backdrop-filter:blur(5px);box-shadow:0 2px 6px rgba(0,0,0,.5)}
 .step-num{background:#4ecca3;color:#0f2027;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0;font-size:1.5rem}
-.step p{margin:0;font-size:1.5rem;line-height:1.3}
+.step p{margin:0;font-size:1.5rem;line-height:1.3;color:#f0f0f0}
 .screenshot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:1100px}
-.screenshot{background:rgba(255,255,255,.1);padding:10px;border-radius:12px;text-align:left;font-size:1.35rem;backdrop-filter:blur(5px)}
+.screenshot{background:rgba(5,15,25,.8);padding:10px;border-radius:12px;text-align:left;font-size:1.35rem;backdrop-filter:blur(5px);box-shadow:0 2px 6px rgba(0,0,0,.5)}
 .screenshot h4{color:#4ecca3;margin-bottom:5px;font-size:1.5rem}
-.screenshot .prompt{background:rgba(0,0,0,.4);padding:8px;border-radius:8px;font-family:monospace;font-size:1.275rem;color:#a8dadc;margin-top:5px;max-height:110px;overflow:auto}
+.screenshot .prompt{background:rgba(0,0,0,.6);padding:8px;border-radius:8px;font-family:monospace;font-size:1.275rem;color:#c0e8d8;margin-top:5px;max-height:110px;overflow:auto}
 
 /* === СИМУЛЯТОР — НЕ ТРОГАЕМ === */
 .sim-wrapper{display:flex;gap:25px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:800px;transform:scale(0.85);transform-origin:center center}
@@ -74,9 +74,9 @@ ol li:before{content:counter(item) '. ';counter-increment:item;color:#4ecca3;fon
 
 <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1551524559-8af4e6624178?w=1920')">
 <h1>🌲 Эко-трекинг:<br>Иркутская область</h1>
-<p style="font-size:2rem;color:#a8dadc">Интерактивный веб-сайт для экологического просвещения</p>
-<p style="font-size:1.5rem;color:#a8dadc;margin-bottom:14px">МКОУ «Мамонская средняя общеобразовательная школа»<br>Иркутского муниципального округа</p>
-<p style="margin-top:8px;font-size:1.5rem;color:#a8dadc">Выполнил: Залуцкий Дмитрий Андреевич, 9Б класс<br>Руководитель: Анисимова София Олеговна</p>
+<p style="font-size:2rem;color:#c0e8d8">Интерактивный веб-сайт для экологического просвещения</p>
+<p style="font-size:1.5rem;color:#c0e8d8;margin-bottom:14px">МКОУ «Мамонская средняя общеобразовательная школа»<br>Иркутского муниципального округа</p>
+<p style="margin-top:8px;font-size:1.5rem;color:#c0e8d8">Выполнил: Залуцкий Дмитрий Андреевич, 9Б класс<br>Руководитель: Анисимова София Олеговна</p>
 </div>
 
 <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920')">
@@ -171,7 +171,7 @@ ol li:before{content:counter(item) '. ';counter-increment:item;color:#4ecca3;fon
 
 <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920')">
 <h1>Спасибо за внимание!</h1>
-<p style="font-size:2rem;color:#a8dadc;margin-top:14px">Оцените работу сайта прямо сейчас —<br>перейдите на вкладку «Симулятор»</p>
+<p style="font-size:2rem;color:#c0e8d8;margin-top:14px">Оцените работу сайта прямо сейчас —<br>перейдите на вкладку «Симулятор»</p>
 </div>
 
 </div>
